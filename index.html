@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clipr – Upload once, get 10 clips instantly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Targets that open the pop-up (CSS :target) -->
+  <span class="state" id="signin"></span>
+  <span class="state" id="signup"></span>
+
+  <header class="nav">
+    <a class="brand" href="#" aria-label="Clipr home">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="wordmark">clipr<b>.</b></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="signin-link" href="#signin">Sign in</a>
+      <a class="btn" href="#signup">Start Free</a>
+    </div>
+  </header>
+
+  <main class="hero">
+    <section>
+      <span class="badge">Our recommendation Jan 2026</span>
+      <h1>Upload Once.<br>Get <span>10 Clips</span><br>Instantly.</h1>
+      <p class="lead">Detects your best moments, auto-reframes to vertical, and exports publish-ready shorts, no
+        scrubbing required.</p>
+      <div class="cta">
+        <a class="btn lg" href="#signup">Upload a Video</a>
+        <a class="btn lg ghost" href="#demo">Watch Demo</a>
+      </div>
+    </section>
+
+    <div class="visual" aria-hidden="true">
+      <div class="pill a">10 clips ready</div>
+      <div class="laptop">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="screen">
+          <div class="video">
+            <div class="frame"></div>
+          </div>
+          <div class="moments">
+            <span>Key Insight Moment</span>
+            <span>Storytelling Peak</span>
+            <span>Viral Hook Detected</span>
+          </div>
+        </div>
+        <div class="timeline"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="base"></div>
+      <div class="pill b">Animated captions</div>
+      <div class="phone one">
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="cap">This is the<b>Moment</b></div>
+        <div class="bar"><i style="width:45%"></i></div>
+      </div>
+      <div class="phone two">
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="cap">The hook<b>Detected</b></div>
+        <div class="bar"><i style="width:70%"></i></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pop-up window -->
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Sign in or create account">
+    <a class="backdrop" href="#" aria-label="Close"></a>
+
+    <div class="dialog">
+      <a class="close" href="#" aria-label="Close window">&times;</a>
+
+      <div class="logo-row">
+        <span class="logo" aria-hidden="true"
+          style="transform:scale(.7); transform-origin:left center; margin-right:-10px"><i></i><i></i><i></i></span>
+        <span>clipr<b>.</b></span>
+      </div>
+
+      <div class="mode-in">
+        <h2>Welcome back.</h2>
+        <p class="sub">Sign in to pick up where you left off and export your next batch of clips.</p>
+      </div>
+      <div class="mode-up">
+        <h2>Create your <em>account.</em></h2>
+        <p class="sub">Upload one long video and get ten publish-ready clips. Free to start, no card needed.</p>
+      </div>
+
+      <div class="tabs">
+        <a href="#signin">Sign in</a>
+        <a href="#signup">Create account</a>
+      </div>
+
+      <button class="social" type="button">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335"
+            d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
+          <path fill="#4285F4"
+            d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z" />
+          <path fill="#FBBC05"
+            d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z" />
+          <path fill="#34A853"
+            d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
+        </svg>
+        Continue with Google
+      </button>
+      <div class="or">or use your email</div>
+
+      <!-- Sign in -->
+      <form class="mode-in" action="#" method="post">
+        <div class="field">
+          <label class="l" for="in-email">Email</label>
+          <input type="email" id="in-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="msg">Enter a valid email, like you@example.com.</p>
+        </div>
+        <div class="field">
+          <div class="row">
+            <label class="l" for="in-pass">Password</label>
+            <a href="#forgot">Forgot password?</a>
+          </div>
+          <input type="password" id="in-pass" name="password" autocomplete="current-password"
+            placeholder="Your password" required>
+          <p class="msg">Enter your password.</p>
+        </div>
+        <button class="go" type="submit">Sign in</button>
+      </form>
+
+      <!-- Sign up -->
+      <form class="mode-up" action="#" method="post">
+        <div class="field">
+          <label class="l" for="up-name">Full name</label>
+          <input type="text" id="up-name" name="name" autocomplete="name" placeholder="Alex Morgan" minlength="2"
+            required>
+          <p class="msg">Enter your full name.</p>
+        </div>
+        <div class="field">
+          <label class="l" for="up-email">Email</label>
+          <input type="email" id="up-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="msg">Enter a valid email, like you@example.com.</p>
+        </div>
+        <div class="field">
+          <label class="l" for="up-pass">Password</label>
+          <input type="password" id="up-pass" name="password" autocomplete="new-password"
+            placeholder="At least 8 characters" minlength="8" required>
+          <p class="msg">Use at least 8 characters.</p>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="terms" required>
+          <span>I agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>.</span>
+        </label>
+        <button class="go" type="submit">Create account</button>
+      </form>
+
+      <p class="switch mode-in">New to Clipr? <a href="#signup">Create an account</a></p>
+      <p class="switch mode-up">Already have an account? <a href="#signin">Sign in</a></p>
+    </div>
+  </div>
+  <div class="section-start">
+
+    <div class="header-txt">
+      <p class="badge">How It Works</p>
+      <h1><strong style="font-size: 40px;">Get Clips. <br> Zero Editing</strong> </h1>
+      <p>From a long video to a short in minutes.</p>
+
+    </div>
+
+    <div class="three-diagrams">
+      <div class="txt-how">
+        <p>THREE IMPORTANT STEPS.</p>
+      </div>
+      <div class="diagrams">
+      <div class="first-how " id="box">
+        <p><strong class="badge">1</strong><br><i class="txt-h">Upload</i><br>Drop a file or paste a Youtube,Twitch or a
+          pdcast link.</p>
+
+      </div>
+      <div class="second-how" id="box">
+        <p><strong class="badge">2</strong> <br> <i class="txt-h">Detect</i><br>Ai scans the transcript and audio,scores
+          each moment and picks the strongest hooks.
+        </p>
+      </div>
+      <div class="third-h" id="box">
+        <p><strong class="badge">3</strong><br><i class="txt-h">Export</i> <br>Get veritcal 9:16 clips with
+          captions,ready to post or schedule</p>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+
+</html>
