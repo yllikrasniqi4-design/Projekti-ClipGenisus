@@ -1,151 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="/style.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing | clipr</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/pricing.js" defer></script>
 </head>
-
-
 <body>
-    <header class="nav">
-        <a class="brand" href="#" aria-label="Clipr home">
-            <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="wordmark">clipr<b>.</b></span>
-        </a>
-        <nav class="links" aria-label="Main">
-            <a href="#features">Features</a>
-            <a href="#how">How it Works</a>
-            <a href="/pricing.html">Pricing</a>
-            <a href="#faq">FAQ</a>
-        </nav>
-        <div class="nav-actions">
-            <a class="signin-link" href="#signin">Sign in</a>
-            <a class="btn" href="#signup">Start Free</a>
-        </div>
-    </header>
-    <section class="hero-test-pricing">
+  <header class="nav">
+    <a class="brand" href="/index.html" aria-label="Clipr home">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="wordmark">clipr<b>.</b></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="/index.html#features">Features</a>
+      <a href="/index.html#how">How it Works</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="signin-link" href="/index.html#signin">Sign in</a>
+      <a class="btn" href="/index.html#signup">Start Free</a>
+    </div>
+  </header>
 
-        <h1>
-            Simple,transparent pricing.
-        </h1>
-        <p>Choose the perfect plan to turn your videosinto virat short form content.Scale as you grow</p>
-
-        <div class="billing-toggle">
-            <span class="toggle-label active" id="monthlyLabel">Monthly</span>
-
-            <label class="switch">
-                <input type="checkbox" id="billingSwitch" />
-                <span class="slider"></span>
-            </label>
-
-            <span class="toggle-label" id="annualLabel">
-                Annually <span class="save-badge">(Save 20%)</span>
-            </span>
-        </div>
+  <main>
+    <section class="pricing-head">
+      <h1>Simple, transparent pricing.</h1>
+      <p>Choose the perfect plan to turn your videos into viral short-form content. Scale as you grow.</p>
+      <div class="billing-toggle">
+        <span class="toggle-label active" id="monthlyLabel">Monthly</span>
+        <label class="toggle">
+          <input type="checkbox" id="billingSwitch" aria-label="Bill annually">
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label" id="annualLabel">Annually <span class="save-badge">(Save 20%)</span></span>
+      </div>
     </section>
-    <section class="cart-pricing">
-        <div class="card-starter">
-            <p style="font-size: 25px;">Starter Plan</p>
-            <h1 style="font-size: 50px;">$0 <span style="color: gray;">/month</span></h1>
-            <p><img src="/img/check.png" alt="">5 clips per month</p>
-            <p><img src="/img/check.png" alt="">Ai auto-reframing</p>
-            <p><img src="/img/check.png" alt="">Basic Captions</p>
-            <p><img src="/img/check.png" alt="">720p exports</p>
-            <button class="cart-btn" style="background-color: transparent;border-radius: 15px;
-        border: 1px solid blue;">
-                <p>Start Free</p>
-            </button>
-        </div>
-         <div class="card-starter">
-            <p>Starter Plan</p>
-            <h1 style="font-size: 50px;">$0 <span style="color: gray;">/month</span></h1>
-            <p><img src="/img/check.png" alt="">5 clips per month</p>
-            <p><img src="/img/check.png" alt="">Ai auto-reframing</p>
-            <p><img src="/img/check.png" alt="">Basic Captions</p>
-            <p><img src="/img/check.png" alt="">720p exports</p>
-            <button class="cart-btn" sty>
-                <p>Start Free</p>
-            </button>
-        </div>
-         <div class="card-starter">
-            <p>Starter Plan</p>
-            <h1 style="font-size: 50px;">$0 <span style="color: gray;">/month</span></h1>
-            <p><img src="/img/check.png" alt="">5 clips per month</p>
-            <p><img src="/img/check.png" alt="">Ai auto-reframing</p>
-            <p><img src="/img/check.png" alt="">Basic Captions</p>
-            <p><img src="/img/check.png" alt="">720p exports</p>
-            <button class="cart-btn" style="back" >
-                <p>Start Free</p>
-            </button>
-        </div>
+
+    <section class="plans">
+      <article class="plan">
+        <h2>Starter</h2>
+        <p class="price"><span data-monthly="$0" data-annual="$0">$0</span><small>/month</small></p>
+        <ul>
+          <li>5 clips per month</li>
+          <li>AI auto-reframing</li>
+          <li>Basic captions</li>
+          <li>720p exports</li>
+        </ul>
+        <button class="plan-btn" type="button">Start Free</button>
+      </article>
+
+      <article class="plan featured">
+        <h2>Pro</h2>
+        <p class="price"><span data-monthly="$24" data-annual="$19">$24</span><small>/month</small></p>
+        <ul>
+          <li>60 clips per month</li>
+          <li>AI auto-reframing</li>
+          <li>Animated captions</li>
+          <li>1080p exports</li>
+        </ul>
+        <button class="plan-btn" type="button">Choose Pro</button>
+      </article>
+
+      <article class="plan">
+        <h2>Business</h2>
+        <p class="price"><span data-monthly="$79" data-annual="$63">$79</span><small>/month</small></p>
+        <ul>
+          <li>Unlimited clips</li>
+          <li>Team workspace</li>
+          <li>Custom caption styles</li>
+          <li>4K exports</li>
+        </ul>
+        <button class="plan-btn" type="button">Choose Business</button>
+      </article>
     </section>
-    <script>
-        const cards = document.querySelectorAll('.card-starter');
-const billingSwitch = document.getElementById('billingSwitch');
-
-
-const prices = [
-  { monthly: '$0', annual: '$0' },
-  { monthly: '$24', annual: '$19' },
-  { monthly: '$79', annual: '$63' }
-];
-
-cards.forEach((card, index) => {
-  
-  card.style.transition = 'transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease';
-
-
-  card.addEventListener('mouseenter', () => {
-    card.style.transform = 'translateY(-8px)';
-    card.style.boxShadow = '0 12px 30px rgba(255, 107, 0, 0.25)';
-    card.style.borderColor = '#ff6b00';
-  });
-
-  card.addEventListener('mouseleave', () => {
-    if (!card.classList.contains('selected')) {
-      card.style.transform = 'translateY(0)';
-      card.style.boxShadow = 'none';
-      card.style.borderColor = '';
-    }
-  });
-
-  
-  card.addEventListener('click', (e) => {
-    if (e.target.closest('.cart-btn')) return;
-
-    cards.forEach(c => {
-      c.classList.remove('selected');
-      c.style.transform = 'translateY(0)';
-      c.style.boxShadow = 'none';
-      c.style.borderColor = '';
-    });
-
-    card.classList.add('selected');
-    card.style.transform = 'translateY(-8px)';
-    card.style.boxShadow = '0 12px 30px rgba(255, 107, 0, 0.35)';
-    card.style.borderColor = '#ff6b00';
-  });
-
-  const btn = card.querySelector('.cart-btn');
-  if (btn) {
-    btn.style.transition = 'transform 0.15s ease';
-    btn.addEventListener('click', () => {
-      const p = btn.querySelector('p') || btn;
-      const originalText = p.textContent;
-      btn.style.transform = 'scale(0.95)';
-      p.textContent = 'Selected ✓';
-
-      setTimeout(() => {
-        btn.style.transform = 'scale(1)';
-        p.textContent = originalText;
-      }, 1200);
-    });
-  }
-});
+  </main>
+</body>
+</html>
 
 
 if (billingSwitch) {
