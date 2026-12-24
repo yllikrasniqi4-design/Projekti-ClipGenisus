@@ -1,15 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works | ClipGenius</title>
+  <meta name="description" content="Discover how ClipGenius transforms long videos into viral vertical clips in 3 simple AI-powered steps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="h-i-w.js" defer></script>
+  <link rel="stylesheet" href="h-i-w.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
+<body >
+  <!-- Header & Nav (identik me style.css tuaj) -->
+  <header class="nav">
+    <a href="index.html" class="brand" aria-label="ClipGenius Home">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="wordmark">Clip<b>Genius</b></span>
+    </a>
 
-<body>
-   
+    <nav class="links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="h-i-w.html" class="active-link" aria-current="page">How it works</a>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="index.html#signin" class="signin-link">Sign in</a>
+      <a href="index.html#signup" class="btn">Get Started</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hiw-hero">
+      <span class="badge">Simple 3-Step Workflow</span>
+      <h1>From long video to <span>viral clips</span> in minutes</h1>
+      <p class="lead">
+        Upload your podcast, interview, or stream. ClipGenius finds the best hooks,
+        reframes the speaker to 9:16, and adds animated captions automatically.
+      </p>
+      <div class="cta hiw-cta">
+        <a href="#steps" class="btn lg">See How It Works</a>
+        <a href="#try-workflow" class="btn lg ghost">Try Demo Form</a>
+      </div>
+    </section>
+
+    <!-- Hapat interaktivë (JS filter + map + reduce) -->
+    <section id="steps" class="hiw-section">
+      <header class="hiw-heading">
+        <h2 class="txt-how">How ClipGenius Works</h2>
+        <p class="muted-sub">Filter the workflow by stage to see what happens under the hood.</p>
+      </header>
+
+      <div class="hiw-filters" role="group" aria-label="Filter workflow steps">
+        <button type="button" class="hiw-filter-btn is-active" data-filter="all">All Steps</button>
+        <button type="button" class="hiw-filter-btn" data-filter="input">1. Input</button>
+        <button type="button" class="hiw-filter-btn" data-filter="ai">2. AI Engine</button>
+        <button type="button" class="hiw-filter-btn" data-filter="export">3. Export</button>
+      </div>
+
+      <div id="hiw-grid" class="hiw-grid" aria-live="polite">
+        <!-- Gjenerohet dinamikisht nga h-i-w.js -->
+      </div>
+
+      <p id="hiw-summary" class="hiw-summary"></p>
+    </section>
+
+    <!-- Tabelë krahasuese (kërkesë HTML) -->
+    <section class="hiw-section">
+      <header class="hiw-heading">
+        <h2 class="txt-how">Manual Editing vs. ClipGenius</h2>
+        <p class="muted-sub">Average time required for a 60-minute video.</p>
+      </header>
+
+      <div class="hiw-table-wrap">
+        <table class="hiw-table">
+          <thead>
+            <tr>
+              <th scope="col">Task</th>
+              <th scope="col">Manual</th>
+              <th scope="col">ClipGenius AI</th>
+              <th scope="col">Time Saved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Detecting viral highlights</td>
+              <td>90 min</td>
+              <td>2 min</td>
+              <td class="hiw-accent">97%</td>
+            </tr>
+            <tr>
+              <td>Reframing to 9:16 vertical</td>
+              <td>45 min</td>
+              <td>1 min</td>
+              <td class="hiw-accent">98%</td>
+            </tr>
+            <tr>
+              <td>Animated captions &amp; styling</td>
+              <td>60 min</td>
+              <td>2 min</td>
+              <td class="hiw-accent">96%</td>
+            </tr>
+            <tr>
+              <td>Exporting for TikTok / Reels / Shorts</td>
+              <td>25 min</td>
+              <td>1 min</td>
+              <td class="hiw-accent">96%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Formë interaktive me validim (përdor .field, label.l, .go nga style.css juaj) -->
+    <section id="try-workflow" class="hiw-section">
+      <div class="hiw-form-card">
+        <header class="hiw-heading">
+          <h2 class="txt-how">Test It With Your Video</h2>
+          <p class="muted-sub">Paste a link and get a sample AI clip breakdown via email.</p>
+        </header>
+
+        <form id="hiw-form" novalidate>
+          <div class="field">
+            <label class="l" for="hiw-name">Full Name</label>
+            <input type="text" id="hiw-name" name="name" placeholder="e.g. Arta Krasniqi" required />
+            <p class="msg" id="err-name"></p>
+          </div>
+
+          <div class="field">
+            <label class="l" for="hiw-email">Email Address</label>
+            <input type="email" id="hiw-email" name="email" placeholder="arta@example.com" required />
+            <p class="msg" id="err-email"></p>
+          </div>
+
+          <div class="field">
+            <label class="l" for="hiw-url">Video URL</label>
+            <input type="text" id="hiw-url" name="url" placeholder="https://www.youtube.com/watch?v=..." required />
+            <p class="msg" id="err-url"></p>
+          </div>
+
+          <button type="submit" class="go">Generate Sample Workflow</button>
+          <p id="hiw-feedback" class="hiw-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hiw-footer">
+    <p>&copy; <span id="hiw-year"></span> Clip<b>Genius</b>. All rights reserved.</p>
+    <p id="hiw-date" class="muted-sub"></p>
+  </footer>
+  <script>
+    
+  </script>
+ 
 </body>
-
 </html>
