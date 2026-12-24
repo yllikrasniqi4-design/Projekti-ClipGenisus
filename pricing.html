@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+
+<body>
+    <header class="nav">
+        <a class="brand" href="#" aria-label="Clipr home">
+            <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="wordmark">clipr<b>.</b></span>
+        </a>
+        <nav class="links" aria-label="Main">
+            <a href="#features">Features</a>
+            <a href="#how">How it Works</a>
+            <a href="/pricing.html">Pricing</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+            <a class="signin-link" href="#signin">Sign in</a>
+            <a class="btn" href="#signup">Start Free</a>
+        </div>
+    </header>
+    <section class="hero-test-pricing">
+
+        <h1>
+            Simple,transparent pricing.
+        </h1>
+        <p>Choose the perfect plan to turn your videosinto virat short form content.Scale as you grow</p>
+
+        <div class="billing-toggle">
+            <span class="toggle-label active" id="monthlyLabel">Monthly</span>
+
+            <label class="switch">
+                <input type="checkbox" id="billingSwitch" />
+                <span class="slider"></span>
+            </label>
+
+            <span class="toggle-label" id="annualLabel">
+                Annually <span class="save-badge">(Save 20%)</span>
+            </span>
+        </div>
+    </section>
+    <section class="cart-pricing">
+        <div class="card-starter">
+            <p style="font-size: 25px;">Starter Plan</p>
+            <h1 style="font-size: 50px;">$0 <span style="color: gray;">/month</span></h1>
+            <p><img src="/img/check.png" alt="">5 clips per month</p>
+            <p><img src="/img/check.png" alt="">Ai auto-reframing</p>
+            <p><img src="/img/check.png" alt="">Basic Captions</p>
+            <p><img src="/img/check.png" alt="">720p exports</p>
+            <button class="cart-btn" style="background-color: transparent;border-radius: 15px;
+        border: 1px solid blue;">
+                <p>Start Free</p>
+            </button>
+        </div>
+         <div class="card-starter">
+            <p>Starter Plan</p>
+            <h1 style="font-size: 50px;">$0 <span style="color: gray;">/month</span></h1>
+            <p><img src="/img/check.png" alt="">5 clips per month</p>
+            <p><img src="/img/check.png" alt="">Ai auto-reframing</p>
+            <p><img src="/img/check.png" alt="">Basic Captions</p>
+            <p><img src="/img/check.png" alt="">720p exports</p>
+            <button class="cart-btn" sty>
+                <p>Start Free</p>
+            </button>
+        </div>
+         <div class="card-starter">
+            <p>Starter Plan</p>
+            <h1 style="font-size: 50px;">$0 <span style="color: gray;">/month</span></h1>
+            <p><img src="/img/check.png" alt="">5 clips per month</p>
+            <p><img src="/img/check.png" alt="">Ai auto-reframing</p>
+            <p><img src="/img/check.png" alt="">Basic Captions</p>
+            <p><img src="/img/check.png" alt="">720p exports</p>
+            <button class="cart-btn" style="back" >
+                <p>Start Free</p>
+            </button>
+        </div>
+    </section>
+    <script>
+        const cards = document.querySelectorAll('.card-starter');
+const billingSwitch = document.getElementById('billingSwitch');
+
+
+const prices = [
+  { monthly: '$0', annual: '$0' },
+  { monthly: '$24', annual: '$19' },
+  { monthly: '$79', annual: '$63' }
+];
+
+cards.forEach((card, index) => {
+  
+  card.style.transition = 'transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease';
+
+
+  card.addEventListener('mouseenter', () => {
+    card.style.transform = 'translateY(-8px)';
+    card.style.boxShadow = '0 12px 30px rgba(255, 107, 0, 0.25)';
+    card.style.borderColor = '#ff6b00';
+  });
+
+  card.addEventListener('mouseleave', () => {
+    if (!card.classList.contains('selected')) {
+      card.style.transform = 'translateY(0)';
+      card.style.boxShadow = 'none';
+      card.style.borderColor = '';
+    }
+  });
+
+  
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.cart-btn')) return;
+
+    cards.forEach(c => {
+      c.classList.remove('selected');
+      c.style.transform = 'translateY(0)';
+      c.style.boxShadow = 'none';
+      c.style.borderColor = '';
+    });
+
+    card.classList.add('selected');
+    card.style.transform = 'translateY(-8px)';
+    card.style.boxShadow = '0 12px 30px rgba(255, 107, 0, 0.35)';
+    card.style.borderColor = '#ff6b00';
+  });
+
+  const btn = card.querySelector('.cart-btn');
+  if (btn) {
+    btn.style.transition = 'transform 0.15s ease';
+    btn.addEventListener('click', () => {
+      const p = btn.querySelector('p') || btn;
+      const originalText = p.textContent;
+      btn.style.transform = 'scale(0.95)';
+      p.textContent = 'Selected ✓';
+
+      setTimeout(() => {
+        btn.style.transform = 'scale(1)';
+        p.textContent = originalText;
+      }, 1200);
+    });
+  }
+});
+
+
+if (billingSwitch) {
+  billingSwitch.addEventListener('change', () => {
+    const isAnnual = billingSwitch.checked;
+
+    cards.forEach((card, index) => {
+      const h1 = card.querySelector('h1');
+      if (!h1 || !prices[index]) return;
+
+      const periodSpan = h1.querySelector('span');
+      const newPrice = isAnnual ? prices[index].annual : prices[index].monthly;
+
+      h1.style.transition = 'opacity 0.2s ease';
+      h1.style.opacity = '0';
+
+      setTimeout(() => {
+        h1.innerHTML = `${newPrice} `;
+        if (periodSpan) h1.appendChild(periodSpan);
+        h1.style.opacity = '1';
+      }, 180);
+    });
+  });
+}
+    </script>
+</body>
+
+</html>
