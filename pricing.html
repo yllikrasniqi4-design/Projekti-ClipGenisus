@@ -3,108 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pricing | clipr</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="/style.css">
-  <script src="/pricing.js" defer></script>
+  <title>Pricing - ClipGenisus</title>
+  <link rel="stylesheet" href="pricing.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    .pricing-section h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .pricing-section p.subtitle {
+      color: #9ca3af;
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  </style>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="/index.html" aria-label="Clipr home">
-      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="wordmark">clipr<b>.</b></span>
-    </a>
-    <nav class="links" aria-label="Main">
-      <a href="/index.html#features">Features</a>
-      <a href="/index.html#how">How it Works</a>
-      <a href="/pricing.html">Pricing</a>
-      <a href="/index.html#faq">FAQ</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="signin-link" href="/index.html#signin">Sign in</a>
-      <a class="btn" href="/index.html#signup">Start Free</a>
-    </div>
-  </header>
 
-  <main>
-    <section class="pricing-head">
-      <h1>Simple, transparent pricing.</h1>
-      <p>Choose the perfect plan to turn your videos into viral short-form content. Scale as you grow.</p>
-      <div class="billing-toggle">
-        <span class="toggle-label active" id="monthlyLabel">Monthly</span>
-        <label class="toggle">
-          <input type="checkbox" id="billingSwitch" aria-label="Bill annually">
-          <span class="slider"></span>
-        </label>
-        <span class="toggle-label" id="annualLabel">Annually <span class="save-badge">(Save 20%)</span></span>
+  <section class="pricing-section">
+    <h1>Simple, Transparent Pricing</h1>
+    <p class="subtitle">Choose the plan that fits your content workflow and start creating faster.</p>
+
+    <div class="pricing-grid">
+
+      <!-- Starter Plan -->
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="price">$0<span> / month</span></div>
+        <ul class="features-list">
+          <li>5 video clips per month</li>
+          <li>720p export quality</li>
+          <li>Basic templates</li>
+          <li>Community support</li>
+        </ul>
+        <a href="#" class="btn-plan">Get Started</a>
       </div>
-    </section>
 
-    <section class="plans">
-      <article class="plan">
-        <h2>Starter</h2>
-        <p class="price"><span data-monthly="$0" data-annual="$0">$0</span><small>/month</small></p>
-        <ul>
-          <li>5 clips per month</li>
-          <li>AI auto-reframing</li>
-          <li>Basic captions</li>
-          <li>720p exports</li>
+      <!-- Pro Plan (Highlighted) -->
+      <div class="pricing-card pro">
+        <span class="badge">Më i popullarizuari</span>
+        <div class="plan-name">Pro</div>
+        <div class="price">$19<span> / month</span></div>
+        <ul class="features-list">
+          <li>Unlimited video clips</li>
+          <li>1080p HD export quality</li>
+          <li>AI auto-captions & styling</li>
+          <li>No watermark</li>
+          <li>Priority support</li>
         </ul>
-        <button class="plan-btn" type="button">Start Free</button>
-      </article>
+        <a href="#" class="btn-plan">Start Pro Trial</a>
+      </div>
 
-      <article class="plan featured">
-        <h2>Pro</h2>
-        <p class="price"><span data-monthly="$24" data-annual="$19">$24</span><small>/month</small></p>
-        <ul>
-          <li>60 clips per month</li>
-          <li>AI auto-reframing</li>
-          <li>Animated captions</li>
-          <li>1080p exports</li>
+      <!-- Team Plan -->
+      <div class="pricing-card">
+        <div class="plan-name">Team</div>
+        <div class="price">$49<span> / month</span></div>
+        <ul class="features-list">
+          <li>Everything in Pro</li>
+          <li>Up to 5 team members</li>
+          <li>4K export quality</li>
+          <li>Shared brand kit</li>
+          <li>Dedicated support</li>
         </ul>
-        <button class="plan-btn" type="button">Choose Pro</button>
-      </article>
+        <a href="#" class="btn-plan">Contact Sales</a>
+      </div>
 
-      <article class="plan">
-        <h2>Business</h2>
-        <p class="price"><span data-monthly="$79" data-annual="$63">$79</span><small>/month</small></p>
-        <ul>
-          <li>Unlimited clips</li>
-          <li>Team workspace</li>
-          <li>Custom caption styles</li>
-          <li>4K exports</li>
-        </ul>
-        <button class="plan-btn" type="button">Choose Business</button>
-      </article>
-    </section>
-  </main>
+    </div>
+  </section>
+
 </body>
-</html>
-
-
-if (billingSwitch) {
-  billingSwitch.addEventListener('change', () => {
-    const isAnnual = billingSwitch.checked;
-
-    cards.forEach((card, index) => {
-      const h1 = card.querySelector('h1');
-      if (!h1 || !prices[index]) return;
-
-      const periodSpan = h1.querySelector('span');
-      const newPrice = isAnnual ? prices[index].annual : prices[index].monthly;
-
-      h1.style.transition = 'opacity 0.2s ease';
-      h1.style.opacity = '0';
-
-      setTimeout(() => {
-        h1.innerHTML = `${newPrice} `;
-        if (periodSpan) h1.appendChild(periodSpan);
-        h1.style.opacity = '1';
-      }, 180);
-    });
-  });
-}
-    </script>
-</body>
-
 </html>
